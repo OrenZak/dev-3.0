@@ -292,9 +292,9 @@ different bet. Pick by your goal, not a feature checklist:
 
 ## Quick start
 
-**First, your AI.** dev-3.0 is free, but AI is not included: it runs the coding agent you already use, under your
-own account. Have one installed and signed in, such as Claude Code, Codex or GitHub Copilot CLI. Without one,
-dev-3.0 has nothing to run. [No AI plan yet?](https://dev3.h0x91b.com/pricing/#no-ai-plan)
+**First, your AI.** dev-3.0 is free, but AI is not included: it runs on your own account with an AI provider.
+Sign in to dev3 Agent, the chat built into the app, or have a coding agent installed and signed in, such as
+Claude Code, Codex or GitHub Copilot CLI. Without either, dev-3.0 has nothing to run. [No AI plan yet?](https://dev3.h0x91b.com/pricing/#no-ai-plan)
 
 📖 **Tutorial — [Your first task, screen by screen](https://dev3.h0x91b.com/first-task.html).** The
 guided tour dev-3.0 runs on its own first launch, written out with screenshots: describe a task, watch
@@ -337,8 +337,8 @@ rough, and the build is unsigned at this time, so the first launch needs two cli
 SmartScreen warning.
 Details: **[Install guide](docs/install.md#windows--zip-download)**.
 
-Then: add a project (point it at a git repo), press **⌘N**, describe a task, pick an agent, hit
-Run. That is the whole onboarding.
+Then: add a project (any folder, with or without git), press **⌘N**, describe the task, pick an
+agent, hit Run. That is the whole onboarding.
 
 > Prefer a direct `.dmg`, a CLI tarball without Homebrew, a systemd service, or a build from
 > source? → **[Install guide](docs/install.md)**
@@ -347,7 +347,7 @@ Run. That is the whole onboarding.
 
 | | Runs today |
 |---|---|
-| **Agents** | Claude Code · Codex · GitHub Copilot CLI · Antigravity CLI · Gemini CLI · Cursor Agent · opencode · Pi · Oh My Pi · any CLI tool you configure |
+| **Agents** | dev3 Agent (built in) · Claude Code · Codex · GitHub Copilot CLI · Antigravity CLI · Gemini CLI · Cursor Agent · opencode · Pi · Oh My Pi · any CLI tool you configure |
 | **Desktop** | macOS — Apple Silicon and Intel. Linux x64 and arm64, through `dev3 gui`. Windows x64 — brand new and may still be rough; attached to every release, unsigned at this time |
 | **Headless** | Linux and macOS, x64 and arm64 (`dev3` CLI + browser UI) |
 

@@ -1659,11 +1659,11 @@ footer {
     <div class="hero-glow"></div>
     <div class="hero-screenshot-frame">
       <picture>
-        <source media="(max-width: 600px)" srcset="screenshots/hero-review-phone.webp" width="732" height="952">
-        <img fetchpriority="high" decoding="async" src="screenshots/hero-review.webp" width="1672" height="994" alt="A picture open in dev-3.0: a circle marks the camera lens, and the comment beside it asks the agent to soften the glare on the lens">
+        <source media="(max-width: 600px)" srcset="screenshots/hero-choice-phone.webp" width="732" height="952">
+        <img fetchpriority="high" decoding="async" src="screenshots/hero-choice.webp" width="1500" height="934" alt="An agent asks which shot opens the launch film and shows two pictures; the first is chosen, with a note to hold on the lens for one more beat">
       </picture>
     </div>
-    <figcaption>Circle the spot, say what to change. Your agent gets both.</figcaption>
+    <figcaption>Your agent shows the options. You choose and say what to change.</figcaption>
   </figure>
 
   <div class="hero-tutorial reveal reveal-delay-3">
@@ -1837,8 +1837,7 @@ footer {
             <div class="window-title">Kanban Board</div>
           </div>
           <!-- Kanban board with siblings popup -->
-          <img loading="lazy" width="1600" height="1034" decoding="async" src="screenshots/light-theme-kanban.jpg" alt="Kanban board in light theme" class="step-screenshot"
-               onerror="this.outerHTML='<div class=\'step-screenshot-placeholder\'><svg width=\'40\' height=\'40\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\' style=\'opacity:0.3\'><rect x=\'2\' y=\'3\' width=\'20\' height=\'18\' rx=\'2\'/><line x1=\'8\' y1=\'3\' x2=\'8\' y2=\'21\'/><line x1=\'14\' y1=\'3\' x2=\'14\' y2=\'21\'/></svg><span>screenshots/light-theme-kanban.jpg</span></div>'">
+          <img loading="lazy" width="1296" height="1368" decoding="async" src="screenshots/board-questions.webp" alt="Two board columns, Agent is Working and Has Questions, with three tasks each" class="step-screenshot">
         </div>
       </div>
 
@@ -1889,8 +1888,7 @@ footer {
             <div class="window-title">Terminal &mdash; multiple agents in one task</div>
           </div>
           <!-- Multiple agents running in parallel in split panes -->
-          <img loading="lazy" width="1600" height="990" decoding="async" src="screenshots/terminal-view.jpg" alt="Three AI agents running in parallel in split panes" class="step-screenshot"
-               onerror="this.outerHTML='<div class=\'step-screenshot-placeholder\'><svg width=\'40\' height=\'40\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\' style=\'opacity:0.3\'><polyline points=\'4 17 10 11 4 5\'/><line x1=\'12\' y1=\'19\' x2=\'20\' y2=\'19\'/></svg><span>screenshots/terminal-view.jpg</span></div>'">
+          <img loading="lazy" width="1576" height="728" decoding="async" src="screenshots/two-agents.webp" alt="Claude Code fixes a query while Codex checks the numbers, side by side in one task" class="step-screenshot">
         </div>
       </div>
     </div>
@@ -1930,6 +1928,72 @@ footer {
                  aria-label="Live per-second progress on kanban cards across columns"
                  style="width:100%;height:auto;display:block;border-radius:8px;">
             <source src="screenshots/hover-preview.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <!-- Feature: dev3 Agent -->
+      <div class="feature-card feature-hero reveal reveal-delay-1" style="--card-accent: var(--accent);">
+        <div>
+          <div class="feature-icon fi-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <h3>dev3 Agent, built in</h3>
+          <p>A task can open as a chat instead of a terminal, with nothing else to install. Ask in plain words; it does the work, shows what changed and sends helpers to check the rest.</p>
+        </div>
+        <div class="feature-hero-visual">
+          <img loading="lazy" width="1494" height="1286" decoding="async" src="screenshots/agent-code.webp" alt="A dev3 Agent chat: a question about extra orders, a two-line fix, a passed check and three helpers at work" style="width:100%;height:auto;display:block;border-radius:8px;">
+        </div>
+      </div>
+
+      <!-- Feature: answers with evidence -->
+      <div class="feature-card feature-hero reveal reveal-delay-1" style="--card-accent: var(--accent);">
+        <div>
+          <div class="feature-icon fi-green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+          </div>
+          <h3>Answers you can check</h3>
+          <p>Ask a question about your files and get the numbers, the pictures and a chart in the reply. Not only code: research, reports and comparisons work the same way.</p>
+        </div>
+        <div class="feature-hero-visual">
+          <img loading="lazy" width="1366" height="1682" decoding="async" src="screenshots/agent-data.webp" alt="A dev3 Agent reply that compares two film openings with figures, both pictures and a chart of viewers still watching" style="width:100%;height:auto;display:block;border-radius:8px;">
+        </div>
+      </div>
+
+      <!-- Feature: comments on pictures -->
+      <div class="feature-card feature-hero reveal reveal-delay-1" style="--card-accent: var(--accent);">
+        <div>
+          <div class="feature-icon fi-purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/></svg>
+          </div>
+          <h3>Point at what to change</h3>
+          <p>Open a picture or a video in the task, mark the spot and write your comment. The agent gets both, so you do not have to describe where to look.</p>
+        </div>
+        <div class="feature-hero-visual">
+          <img loading="lazy" width="1672" height="994" decoding="async" src="screenshots/picture-review.webp" alt="A picture open in dev-3.0 with the camera lens circled and a comment beside it" style="width:100%;height:auto;display:block;border-radius:8px;">
+        </div>
+      </div>
+
+      <!-- Feature: 3D models (hero with a click-to-play demo) -->
+      <div class="feature-card feature-hero reveal reveal-delay-1" style="--card-accent: var(--orange);">
+        <div>
+          <div class="feature-icon" style="background: rgba(251, 146, 60, 0.12); color: var(--orange);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg>
+          </div>
+          <h3>Review 3D models with your agent</h3>
+          <p>
+            Open the GLB, FBX, OBJ or STL your agent made right in the task: rotate it, snap to a side with the
+            <strong style="color:var(--text-1)">view cube</strong>, check the wireframe and every material map.
+            Then <strong style="color:var(--text-1)">pin a comment to the surface</strong> &mdash; the agent gets
+            the part, the material, the exact spot and a picture with your marks.
+          </p>
+        </div>
+        <div class="feature-hero-visual">
+          <video controls playsinline preload="none" poster="video/3d-models-poster.jpg"
+                 aria-label="3D models in dev-3.0: a silent demo of a minute and a half, with captions"
+                 style="width:100%;aspect-ratio:16/10;display:block;border-radius:8px;">
+            <source src="video/3d-models.mp4" type="video/mp4">
+            <a href="video/3d-models.mp4">Download the demo</a>.
           </video>
         </div>
       </div>
@@ -2288,7 +2352,7 @@ footer {
         <div class="install-step-number" style="background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(68, 150, 255, 0.2);">1</div>
         <div class="install-step-content">
           <h3>Have your AI ready</h3>
-          <p>Claude Code, Codex or another coding agent, signed in to your account</p>
+          <p>Sign in to dev3 Agent, built into the app, or use a coding agent you already have</p>
         </div>
       </div>
       <div class="install-arrow">
@@ -2308,7 +2372,7 @@ footer {
         <div class="install-step-number" style="background: var(--green-glow); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.2);">3</div>
         <div class="install-step-content">
           <h3>Add a project, start a task</h3>
-          <p>Point it at a git repo and describe the work</p>
+          <p>Choose a folder, with or without git, and describe the work</p>
         </div>
       </div>
     </div>
@@ -2435,9 +2499,9 @@ dev3 remote</code>
             <div class="window-dot window-dot-red"></div>
             <div class="window-dot window-dot-yellow"></div>
             <div class="window-dot window-dot-green"></div>
-            <div class="window-title">Remote Access &mdash; QR login</div>
+            <div class="window-title">On your phone</div>
           </div>
-          <img loading="lazy" width="1600" height="1005" decoding="async" src="screenshots/remote-access.jpg" alt="Remote Access modal with a QR code to open the UI on a phone" class="step-screenshot">
+          <img loading="lazy" width="780" height="1774" decoding="async" src="screenshots/phone-chat.webp" alt="A dev3 task on a phone: the answer and one decision waiting" class="step-screenshot" style="max-width:340px;margin:0 auto;">
         </div>
       </div>
     </div>

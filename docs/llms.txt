@@ -4,7 +4,7 @@
 
 ## Install
 
-AI access is not included: dev-3.0 runs a coding agent the user already has, signed in to their own account. Options without a plan: https://dev3.h0x91b.com/pricing/#no-ai-plan
+AI access is not included: the user signs in to dev3 Agent, the built-in chat, with an API key or a ChatGPT plan, or uses a coding-agent CLI they already have. Projects can be git repositories or plain folders. Options without a plan: https://dev3.h0x91b.com/pricing/#no-ai-plan
 
 - [Agent install instructions](https://dev3.h0x91b.com/ai-install.txt): a self-contained brief an AI coding agent can follow to install dev-3.0 on the user's machine
 - [Latest release](https://github.com/h0x91b/dev-3.0/releases/latest): DMG for macOS (Apple Silicon & Intel), a zip for Windows x64, CLI tarballs for macOS and Linux.
