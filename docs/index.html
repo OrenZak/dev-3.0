@@ -1653,7 +1653,7 @@ footer {
     </p>
   </div>
 
-  <p class="hero-ai reveal reveal-delay-3"><strong>Free app. Use the AI you already pay for.</strong> dev-3.0 runs Claude Code, Codex, Copilot and others under your own account. AI is not included, and without it dev-3.0 has nothing to run. <a href="/pricing/#no-ai-plan">No AI plan yet?</a></p>
+  <p class="hero-ai reveal reveal-delay-3"><strong>Free app. Use the AI you already pay for.</strong> Chat with the built-in dev3 Agent, or run Claude Code, Codex, Copilot and others in a terminal. AI is not included: without it dev-3.0 has nothing to run. <a href="/pricing/#no-ai-plan">No AI plan yet?</a></p>
 
   <figure class="hero-screenshot reveal reveal-delay-3">
     <div class="hero-glow"></div>
@@ -1851,7 +1851,7 @@ footer {
             <strong style="color:var(--text-1)">isolated git worktree</strong>.
             Inside that worktree you can run as many agents as you want &mdash;
             in parallel, same codebase, without stepping on each other&rsquo;s toes.
-            Claude, Cursor, Codex, Gemini &mdash; all at once on the same task if needed.
+            No git in your folder? Tasks then work on your files directly.
           </p>
         </div>
         <div class="step-visual">
@@ -1871,10 +1871,10 @@ footer {
       <div class="step reveal">
         <div class="step-content">
           <div class="step-number step-number-green">3</div>
-          <h3>Full terminal — run multiple agents per task</h3>
+          <h3>A chat, or a full terminal</h3>
           <p>
-            Each task opens a real terminal powered by Ghostty&rsquo;s rendering engine
-            with tmux preconfigured. Split panes to run
+            With dev3 Agent a task is a chat. With an agent you already use it is a real terminal,
+            powered by Ghostty&rsquo;s rendering engine. Split panes to run
             <strong style="color:var(--text-1)">several agents side by side</strong>
             in the same worktree &mdash; Claude, Gemini, Codex, whatever you need.
             Scroll history, copy-paste, all native features intact.
@@ -1939,7 +1939,7 @@ footer {
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
           </div>
           <h3>dev3 Agent, built in</h3>
-          <p>A task can open as a chat instead of a terminal, with nothing else to install. Ask in plain words; it does the work, shows what changed and sends helpers to check the rest.</p>
+          <p>Every task can be a chat, with nothing else to install. Ask in plain words; it does the work, shows what changed and sends helpers to check the rest.</p>
         </div>
         <div class="feature-hero-visual">
           <img loading="lazy" width="1494" height="1286" decoding="async" src="screenshots/agent-code.webp" alt="A dev3 Agent chat: a question about extra orders, a two-line fix, a passed check and three helpers at work" style="width:100%;height:auto;display:block;border-radius:8px;">
@@ -2371,8 +2371,8 @@ footer {
       <div class="install-step">
         <div class="install-step-number" style="background: var(--green-glow); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.2);">3</div>
         <div class="install-step-content">
-          <h3>Add a project, start a task</h3>
-          <p>Choose a folder, with or without git, and describe the work</p>
+          <h3>Give it a first job</h3>
+          <p>Pick any folder and say what you want. No files at hand? dev-3.0 makes three to try it on</p>
         </div>
       </div>
     </div>
@@ -2557,12 +2557,18 @@ dev3 remote</code>
       Your agent, your rules
     </h2>
     <p class="section-desc reveal reveal-delay-2" style="margin:0 auto 16px">
-      dev-3.0 doesn&rsquo;t integrate with agents &mdash; it hosts them. Any tool that runs
-      in a terminal works out of the box. When agents ship new features &mdash; like
-      Claude&rsquo;s multi-agent teams &mdash; you get them instantly, no update needed.
+      dev3 Agent comes with the app and works in a chat. Prefer the terminal agent you know?
+      Any tool that runs in a terminal works too, with its own features and your own account,
+      and a task can use several at once.
     </p>
 
     <div class="agents-grid reveal reveal-delay-3">
+      <div class="agent-badge">
+        <div class="agent-badge-icon" style="background: var(--accent-soft); color: var(--accent);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        dev3 Agent
+      </div>
       <div class="agent-badge">
         <div class="agent-badge-icon" style="background: var(--accent-soft); color: var(--accent);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 2H3a1 1 0 00-1 1v18a1 1 0 001 1h18a1 1 0 001-1V3a1 1 0 00-1-1zM9.8 18.4L5 12l4.8-6.4 1.6 1.2L7.5 12l3.9 5.2-1.6 1.2zm4.4 0l-1.6-1.2 3.9-5.2-3.9-5.2 1.6-1.2L19 12l-4.8 6.4z"/></svg>

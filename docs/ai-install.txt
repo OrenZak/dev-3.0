@@ -81,6 +81,6 @@ On macOS also confirm the app launches. If `git`/`tmux` hang inside dev-3.0 task
 
 ## 4. First run (tell the user)
 
-1. Add a project — point dev-3.0 at any existing git repo.
-2. Create a task, describe the work, press **Save & Start** and pick an agent — it starts in an isolated worktree.
+1. Open the app and follow its three steps: connect an AI (or use an agent CLI that is already signed in), pick any folder with or without git, say what you want, press **Start**. With no files at hand, **Use three sample files** makes a small folder to try it on.
+2. Later jobs: press ⌘N (Ctrl+N on Linux and Windows), describe the work, press **Save & Start** and pick an agent. In a git repository each task starts in its own worktree.
 3. Press ⌘/ (Ctrl+/ on Linux and Windows) inside the app for all keyboard shortcuts.

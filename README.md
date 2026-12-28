@@ -53,8 +53,8 @@ Six steps. You write the first one and approve the last; the middle four happen 
 
 ### 1. Write a task, pick who does it
 
-You describe the work and choose the agent. Claude Code, Codex, Gemini, Cursor Agent, opencode
-— or several at once, each in its own pane of the same task.
+You describe the work and choose the agent: dev3 Agent, the chat built into the app, or Claude
+Code, Codex, Gemini, Cursor Agent, opencode in a terminal, or several at once, each in its own pane of the same task.
 
 <p align="center">
   <img src="docs/screenshots/multi-agent-launch.jpg" width="820" alt="Agent picker on a task — Claude, Codex, Gemini, Oh My OpenCode, Cursor Agent">
@@ -337,8 +337,8 @@ rough, and the build is unsigned at this time, so the first launch needs two cli
 SmartScreen warning.
 Details: **[Install guide](docs/install.md#windows--zip-download)**.
 
-Then: add a project (any folder, with or without git), press **⌘N**, describe the task, pick an
-agent, hit Run. That is the whole onboarding.
+Then open the app. It asks for three things: your AI, a folder (with or without git) and what you
+want done. No files at hand? It makes three sample ones. That is the whole onboarding.
 
 > Prefer a direct `.dmg`, a CLI tarball without Homebrew, a systemd service, or a build from
 > source? → **[Install guide](docs/install.md)**
