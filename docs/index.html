@@ -590,7 +590,7 @@ nav.scrolled {
 .film { width: min(1120px, calc(100vw - 32px)); margin: auto; padding: 0; border: 1px solid var(--border-hover); border-radius: 16px; background: #05070f; overflow: hidden; }
 .film::backdrop { background: rgba(2, 4, 10, 0.86); }
 .film video { display: block; width: 100%; max-height: calc(100dvh - 120px); background: #05070f; }
-.film-bar { display: flex; justify-content: flex-end; padding: 6px; }
+.film-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 18px; font: 700 17px var(--font-mono); color: var(--text-1); }
 .film-close { min-width: 44px; height: 44px; padding: 0 14px; border: 0; border-radius: 10px; color: var(--text-1); background: none; font: 600 14px var(--font-sans); cursor: pointer; }
 .film-close:hover { background: rgba(255, 255, 255, 0.08); }
 
@@ -1531,7 +1531,7 @@ footer {
     <figure class="hero-screenshot reveal">
       <div class="hero-glow"></div>
       <div class="hero-screenshot-frame">
-        <div class="clip-view" data-clip="hero" data-film="clips/film.mp4" data-captions="clips/film.vtt" data-length="45 s">
+        <div class="clip-view" data-clip="hero" data-film="clips/film.mp4" data-captions="clips/film.vtt" data-poster="clips/film.webp" data-length="43 s">
           <picture>
             <img fetchpriority="high" decoding="async" src="clips/hero.webp" width="1920" height="1080" alt="The dev-3.0 viewer with the second version of a short film: the tree is off the path and the river bank is covered with flowers, as two comments on the film asked">
           </picture>
@@ -1569,32 +1569,18 @@ footer {
     <div class="gallery-head"><h2 class="section-title" style="font-size:clamp(30px,3.6vw,44px)">You may be wondering</h2></div>
     <ol class="clips">
       <li class="clip">
-        <div class="clip-view" data-clip="games" data-av1>
-          <picture><img loading="lazy" decoding="async" src="clips/games.webp" width="1200" height="900" alt="A 3D treasure chest whose small lock is replaced by a big one after the comment: Bigger lock!"></picture>
+        <div class="clip-view" data-clip="part">
+          <picture><img loading="lazy" decoding="async" src="clips/part.webp" width="1600" height="1000" alt="A motorcycle brake disc in 3D in the dev-3.0 viewer; its center is now bright orange, as a comment on the model asked"></picture>
         </div>
         <h3>What if I do not like the result?</h3>
-        <p>Pin a comment to the spot. It comes back changed.</p>
+        <p>Point at the part and say what to change. The first version stays too.</p>
       </li>
       <li class="clip">
-        <div class="clip-view" data-clip="code" data-av1>
-          <picture><img loading="lazy" decoding="async" src="clips/code.webp" width="1200" height="900" alt="Claude Code corrects a discount, and Codex checks the new price"></picture>
-        </div>
-        <h3>Am I tied to one AI?</h3>
-        <p>No. One writes the fix, another checks it.</p>
-      </li>
-      <li class="clip">
-        <div class="clip-view" data-clip="analytics" data-av1>
-          <picture><img loading="lazy" decoding="async" src="clips/analytics.webp" width="1200" height="900" alt="The answer that most orders come from the newsletter, with a line chart of three channels"></picture>
+        <div class="clip-view" data-clip="sales">
+          <picture><img loading="lazy" decoding="async" src="clips/sales.webp" width="1600" height="1000" alt="A dev-3.0 chat: Email won October after refunds, with a bar chart of three channels"></picture>
         </div>
         <h3>Will I understand the answer?</h3>
         <p>The answer comes first, then the chart behind it.</p>
-      </li>
-      <li class="clip">
-        <div class="clip-view" data-clip="travel" data-av1>
-          <picture><img loading="lazy" decoding="async" src="clips/travel.webp" width="1200" height="900" alt="A phone shows two houses to book, and the one by the sea is chosen"></picture>
-        </div>
-        <h3>Must I sit at the computer?</h3>
-        <p>No. Choose the house from your phone.</p>
       </li>
     </ol>
   </div>
@@ -2544,11 +2530,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     v.loop = view === views[0];
     v.setAttribute('aria-hidden', 'true');
     v.tabIndex = -1;
-    // data-av1: a smaller AV1 file stands beside the H.264 one. The browser takes the first it can play.
-    const file = 'clips/' + view.dataset.clip;
-    const kinds = [[file + '.mp4', 'video/mp4']];
-    if ('av1' in view.dataset) kinds.unshift([file + '-av1.mp4', 'video/mp4; codecs="av01.0.09M.08"']);
-    kinds.forEach(([src, type]) => v.append(Object.assign(document.createElement('source'), { src, type })));
+    v.src = 'clips/' + view.dataset.clip + '.mp4';
     v.addEventListener('playing', () => v.classList.add('is-ready'));
     v.addEventListener('ended', () => {
       const next = nextInView(view);
@@ -2591,7 +2573,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     update();
   }
 
-  // The hero has its own button, the four small clips share one beside their heading: it would hide what they show.
+  // The hero has its own button, the small clips share one beside their heading: it would hide what they show.
   [views[0], document.querySelector('.gallery-head')].forEach(place => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -2635,13 +2617,14 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     const film = document.createElement('dialog');
     film.className = 'film';
     film.setAttribute('aria-label', 'dev-3.0, the film');
-    film.innerHTML = '<div class="film-bar"><button type="button" class="film-close">Close</button></div>';
+    film.innerHTML = '<div class="film-bar"><strong>dev-3.0</strong><button type="button" class="film-close">Close</button></div>';
     film.querySelector('.film-close').addEventListener('click', () => film.close());
     film.addEventListener('click', e => { if (e.target === film) film.close(); });
     film.addEventListener('close', () => { film.querySelector('video').remove(); filmOpen = false; update(); });
     open.addEventListener('click', () => {
       const v = document.createElement('video');
       v.controls = v.playsInline = true;
+      v.poster = view.dataset.poster;
       v.innerHTML = '<track kind="captions" srclang="en" label="English" default>';
       v.firstChild.src = view.dataset.captions;
       v.src = view.dataset.film;
