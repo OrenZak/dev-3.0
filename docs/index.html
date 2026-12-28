@@ -1531,6 +1531,7 @@ footer {
       <div class="hero-screenshot-frame">
         <div class="clip-view" data-clip="hero" data-film="clips/film.mp4" data-captions="clips/film.vtt" data-poster="clips/film.webp" data-length="43 s">
           <picture>
+            <source media="(max-width: 700px)" srcset="clips/hero-phone.webp" width="1080" height="1350">
             <img fetchpriority="high" decoding="async" src="clips/hero.webp" width="1920" height="1080" alt="The dev-3.0 viewer with the second version of a short film: the tree is off the path and the river bank is covered with flowers, as two comments on the film asked">
           </picture>
         </div>
@@ -2511,6 +2512,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // Clips: silent loops over their pictures. A clip loads only when it is about to be seen.
 (function () {
+  const phone = matchMedia('(max-width: 700px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const views = [...document.querySelectorAll('[data-clip]')];
   const seen = new Map();
@@ -2528,7 +2530,8 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     v.loop = view === views[0];
     v.setAttribute('aria-hidden', 'true');
     v.tabIndex = -1;
-    v.src = 'clips/' + view.dataset.clip + '.mp4';
+    // The hero has a cut of its own for phones.
+    v.src = 'clips/' + view.dataset.clip + (view === views[0] && phone.matches ? '-phone' : '') + '.mp4';
     v.addEventListener('playing', () => v.classList.add('is-ready'));
     v.addEventListener('ended', () => {
       const next = nextInView(view);
@@ -2586,6 +2589,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   }, { threshold: [0, 0.3, 0.6, 0.9] });
   views.forEach(view => watch.observe(view));
   document.addEventListener('visibilitychange', update);
+  phone.addEventListener('change', () => { views[0].querySelector('video')?.remove(); update(); });
   still.addEventListener('change', () => setPaused(still.matches));
 
   setPaused(paused);
