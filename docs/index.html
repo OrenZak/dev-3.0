@@ -1531,10 +1531,9 @@ footer {
     <figure class="hero-screenshot reveal">
       <div class="hero-glow"></div>
       <div class="hero-screenshot-frame">
-        <div class="clip-view" data-clip="hero" data-av1 data-film="clips/film.mp4" data-captions="clips/film.vtt" data-length="45 s">
+        <div class="clip-view" data-clip="hero" data-film="clips/film.mp4" data-captions="clips/film.vtt" data-length="45 s">
           <picture>
-            <source media="(max-width: 900px)" srcset="clips/hero-phone.webp" width="720" height="900">
-            <img fetchpriority="high" decoding="async" src="clips/hero-wide.webp" width="1920" height="1080" alt="The dev-3.0 board with tasks in seven columns, from To Do to Completed; one of them opens and asks which of two pictures starts the launch film">
+            <img fetchpriority="high" decoding="async" src="clips/hero.webp" width="1920" height="1080" alt="The dev-3.0 viewer with the second version of a short film: the tree is off the path and the river bank is covered with flowers, as two comments on the film asked">
           </picture>
         </div>
       </div>
@@ -2528,7 +2527,6 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // Clips: silent loops over their pictures. A clip loads only when it is about to be seen.
 (function () {
-  const phone = matchMedia('(max-width: 900px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const views = [...document.querySelectorAll('[data-clip]')];
   const seen = new Map();
@@ -2543,11 +2541,11 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     v = document.createElement('video');
     v.muted = v.playsInline = true;
     v.preload = 'auto';
+    v.loop = view === views[0];
     v.setAttribute('aria-hidden', 'true');
     v.tabIndex = -1;
     // data-av1: a smaller AV1 file stands beside the H.264 one. The browser takes the first it can play.
-    // Only the hero has a cut of its own for phones.
-    const file = 'clips/' + view.dataset.clip + (view.dataset.clip !== 'hero' ? '' : phone.matches ? '-phone' : '-wide');
+    const file = 'clips/' + view.dataset.clip;
     const kinds = [[file + '.mp4', 'video/mp4']];
     if ('av1' in view.dataset) kinds.unshift([file + '-av1.mp4', 'video/mp4; codecs="av01.0.09M.08"']);
     kinds.forEach(([src, type]) => v.append(Object.assign(document.createElement('source'), { src, type })));
@@ -2608,7 +2606,6 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   }, { threshold: [0, 0.3, 0.6, 0.9] });
   views.forEach(view => watch.observe(view));
   document.addEventListener('visibilitychange', update);
-  phone.addEventListener('change', () => { views.forEach(v => v.querySelector('video')?.remove()); update(); });
   still.addEventListener('change', () => setPaused(still.matches));
 
   setPaused(paused);

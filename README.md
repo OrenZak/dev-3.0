@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://dev3.h0x91b.com/">
-    <img src="docs/clips/hero-wide.webp" width="900" alt="The dev-3.0 board with tasks in seven columns, from To Do to Completed">
+    <img src="docs/clips/hero.webp" width="900" alt="The dev-3.0 viewer with the second version of a short film, changed as two comments on it asked">
   </a>
 </p>
 
