@@ -1,0 +1,1 @@
+The home page of dev3.h0x91b.com now answers four questions with four short silent clips from games, code, analytics and travel, instead of long feature blocks with one picture each. The clips play one after another, one button pauses them, and with reduced motion they stay pictures.

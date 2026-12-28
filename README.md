@@ -25,14 +25,14 @@
 </p>
 
 <p align="center">
-  <a href="https://dev3.h0x91b.com/#watch">
-    <img src="docs/screenshots/promo-teaser.gif" width="820" alt="dev-3.0 in motion — one task becomes a branch, a worktree and a terminal">
+  <a href="https://dev3.h0x91b.com/">
+    <img src="docs/clips/hero-wide.webp" width="900" alt="The dev-3.0 board with tasks in seven columns, from To Do to Completed">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://dev3.h0x91b.com/#watch"><strong>▶ Play in full quality</strong></a><br>
-  <sub>the whole 90 seconds, 1080p, with sound</sub>
+  <a href="https://dev3.h0x91b.com/#how-it-works"><strong>▶ See it work</strong></a><br>
+  <sub>nine short clips on the website</sub>
 </p>
 
 <p align="center">
