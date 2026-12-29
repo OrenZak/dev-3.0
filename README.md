@@ -65,7 +65,7 @@ Code, Codex, Gemini, Cursor Agent, opencode in a terminal, or several at once, e
 A fresh **git worktree** off your base branch, a **tmux session** inside it, your per-project
 setup script, and — if you asked for them — free ports reserved for that task's dev server.
 Heavy directories like `node_modules` or `.venv` are copy-on-write cloned, so the sandbox costs
-near-zero disk and appears instantly.
+almost no disk space on a Mac, and on Linux file systems with copy-on-write.
 
 Each agent works in its own copy, so ten of them can run at once. If changes overlap, the agent
 sorts out the conflict and shows you the result.
@@ -307,9 +307,9 @@ run:
 Install dev-3.0 by following the guide at https://dev3.h0x91b.com/ai-install.txt
 ```
 
-The agent reads the guide, detects your OS, and does the whole install itself.
+The agent reads the guide, detects your OS and installs dev-3.0. It tells you if something needs you.
 
-**macOS**, by hand:
+**macOS** 13 or newer, Apple Silicon, by hand (on an Intel Mac, use the [DMG](docs/install.md#manual-download)):
 
 ```sh
 brew tap h0x91b/dev3
@@ -328,7 +328,7 @@ brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install h0x91b/dev3/dev3
 dev3 remote
 ```
 
-For the desktop app, run `dev3 gui` instead.
+For the desktop app, run `dev3 gui` instead (needs glibc 2.38 or newer: Ubuntu 24.04+, Debian 13+).
 
 **Windows** — download
 [`stable-win-x64-dev-3.0.zip`](https://github.com/h0x91b/dev-3.0/releases/latest/download/stable-win-x64-dev-3.0.zip)
@@ -439,7 +439,7 @@ bunx vitest run <path>   # Renderer tests for a change (configs: AGENTS.md); CI 
 
 Built on [Electrobun](https://electrobun.dev) (native webview, no Chromium) and
 [Bun](https://bun.sh), with React 19 + Tailwind in front, [ghostty-web](https://github.com/coder/ghostty-web)
-for GPU-accelerated terminals, and tmux underneath.
+for the terminals, and tmux underneath on macOS and Linux.
 
 Contributions welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md): setup, the rules PRs most
 often bounce on, and what review looks like here. [AGENTS.md](AGENTS.md) holds the house

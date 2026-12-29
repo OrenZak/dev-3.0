@@ -231,6 +231,8 @@ nav.scrolled {
   font-weight: 500;
   transition: color 0.2s;
 }
+.nav-links a { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 1199px) { .nav-links { gap: 14px; } .nav-links a { font-size: 13px; } }
 .nav-links a:hover { color: var(--text-1); }
 .nav-github {
   display: flex;
@@ -544,6 +546,7 @@ nav.scrolled {
 .hero-in .hero-subtitle { margin: 0 auto 16px; font-size: 18px; line-height: 1.5; text-wrap: balance; }
 .hero-in .hero-actions .btn { min-height: 54px; }
 .hero-in .hero-actions { gap: 12px; margin-bottom: 8px; }
+.hero-in .hero-plan { margin: 0 0 4px; color: var(--text-1); font-size: 15px; font-weight: 600; line-height: 1.5; text-wrap: balance; }
 .hero-in .dl-other { max-width: none; margin-bottom: 18px; }
 .hero-in .hero-screenshot { margin-bottom: 20px; }
 .film-slot:empty { display: none; }
@@ -608,9 +611,19 @@ nav.scrolled {
 .lines h3 { margin-bottom: 18px; color: var(--text-1); font-size: 20px; }
 .lines ul { list-style: none; margin: 0; padding: 0; }
 .lines li { padding: 12px 0; border-top: 1px solid var(--border); color: var(--text-2); font-size: 15px; line-height: 1.55; }
+.lines-two { grid-template-columns: 1fr 1fr; }
+.lines-any { display: block; margin-top: 32px; }
+.lines-any ul { columns: 2; column-gap: 48px; }
+.lines-any li { break-inside: avoid; }
+@media (max-width: 700px) { .lines-any ul { columns: 1; } }
+#your-files .problem-grid { margin-top: 40px; }
+#your-files .problem-card p { color: var(--text-2); }
+#your-files a { color: var(--accent); text-underline-offset: 3px; }
+.for-devs { padding: 96px 0 0; border-top: 1px solid var(--border); scroll-margin-top: 40px; }
+.for-devs + .problem { padding-top: 64px; }
 .lines strong { color: var(--text-1); }
 .lines a { color: var(--accent); text-underline-offset: 3px; }
-@media (max-width: 1024px) { .lines { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) { .lines, .lines-two { grid-template-columns: 1fr; } }
 
 /* ======= SOCIAL PROOF / TECH BAR ======= */
 .tech-bar {
@@ -1486,11 +1499,11 @@ footer {
       <span>dev-3.0</span>
     </a>
     <ul class="nav-links">
-      <li><a href="#philosophy">Why</a></li>
+      <li><a href="#how-it-works">See it work</a></li>
       <li><a href="#features">Features</a></li>
-      <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#get-started">Install</a></li>
-      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#developers">For developers</a></li>
+      <li><a href="#philosophy">Why</a></li>
       <li><a href="#shortcuts">Shortcuts</a></li>
       <li><a href="/docs/">Docs</a></li>
       <li>
@@ -1524,6 +1537,7 @@ footer {
         </a>
         <span class="film-slot"></span>
       </div>
+      <p class="hero-plan reveal">Have ChatGPT Plus? That is enough to start.</p>
       <p class="dl-other reveal"><span data-download-other></span><a href="#get-started" data-download-all>Other systems</a></p>
     </div>
 
@@ -1539,7 +1553,7 @@ footer {
       </div>
     </figure>
 
-    <p class="hero-ai reveal"><strong>Free app. Use the AI you already pay for.</strong> Chat with the built-in dev3 Agent, or run Claude Code, Codex, Copilot and others in a terminal. AI is not included: without it <span style="white-space:nowrap">dev-3.0</span> has nothing to run. <a href="/pricing/#no-ai-plan">No AI plan yet?</a></p>
+    <p class="hero-ai reveal"><strong>Free app. AI is not included.</strong> Use the AI you already pay for: in the built-in chat, or with Claude Code, Codex, Copilot and others. <a href="/pricing/#no-ai-plan">No AI plan yet?</a></p>
   </div>
 
   <div class="hero-tutorial reveal reveal-delay-3">
@@ -1573,23 +1587,249 @@ footer {
           <picture><img loading="lazy" decoding="async" src="clips/several.webp" width="1920" height="1200" alt="The dev-3.0 board of a pottery shop launch: a coordinator and two agents are working, two more agents have finished and wait for review"></picture>
         </div>
         <h3>Can it do several things at once?</h3>
-        <p>Yes. One agent shares out the work, the others do it at the same time.</p>
+        <p>Yes. One agent splits up the work, and the others do their parts at the same time.</p>
       </li>
       <li class="clip">
         <div class="clip-view" data-clip="part">
           <picture><img loading="lazy" decoding="async" src="clips/part.webp" width="1600" height="1000" alt="A motorcycle brake disc in 3D in the dev-3.0 viewer; its center is now bright orange, as a comment on the model asked"></picture>
         </div>
-        <h3>What if I do not like the result?</h3>
-        <p>Point at the part and say what to change. The first version stays too.</p>
+        <h3>What if I don&rsquo;t like the result?</h3>
+        <p>Point at the part and say what to change. Ask it to keep the first version, and you get both.</p>
       </li>
       <li class="clip">
         <div class="clip-view" data-clip="sales">
           <picture><img loading="lazy" decoding="async" src="clips/sales.webp" width="1600" height="1000" alt="A dev-3.0 chat: Email won October after refunds, with a bar chart of three channels"></picture>
         </div>
         <h3>Will I understand the answer?</h3>
-        <p>The answer comes first, then the chart behind it.</p>
+        <p>The answer comes first, then the chart that backs it up.</p>
       </li>
     </ol>
+  </div>
+</section>
+
+<!-- YOUR FILES -->
+<section class="features" id="your-files">
+  <div class="container">
+    <h2 class="section-title reveal">What happens to my files?</h2>
+    <p class="section-desc reveal reveal-delay-1">
+      The agent works in the folder you choose. It can act on its own or ask you before each step: you decide in the chat.
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <h3>An ordinary folder</h3>
+        <p>The agent changes your files directly. <span style="white-space:nowrap">dev-3.0</span> keeps no older version, so copy anything you may want back.</p>
+      </div>
+      <div class="problem-card reveal">
+        <h3>A folder with git</h3>
+        <p>Each task works in its own copy. Its changes reach your folder when you merge.</p>
+      </div>
+      <div class="problem-card reveal">
+        <h3>What leaves your computer</h3>
+        <p>Your request and the files the agent reads go to your AI company, not to us. We get anonymous usage data, and you can turn that off. <a href="/your-data/">See where your data goes</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR ANY WORK -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-eyebrow reveal">Features</div>
+    <h2 class="section-title reveal reveal-delay-1">For any work</h2>
+    <div class="lines lines-any reveal">
+        <ul>
+          <li><strong>Any folder.</strong> With git or without it. Agents work on your computer, with your files.</li>
+          <li><strong>3D models.</strong> Turn a GLB, FBX, OBJ or STL in the task and pin a comment to the surface. <a href="video/3d-models.mp4">Watch the 3D demo</a></li>
+          <li><strong>Alerts.</strong> A badge on the card when an agent needs you.</li>
+          <li><strong>Spaces.</strong> Group projects by client or product and show one group at a time.</li>
+          <li><strong>Labels and search.</strong> Find any task by its words, label, agent or state.</li>
+          <li><strong>Dark and light themes.</strong> Follow your system or pick one.</li>
+          <li><strong>A window per monitor.</strong> A different project on each screen.</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GET STARTED -->
+<section class="terminal-demo" id="get-started">
+  <div class="container" style="text-align:center">
+    <div class="section-eyebrow reveal" style="justify-content:center">Get Started</div>
+    <h2 class="section-title reveal reveal-delay-1">
+      Download. Open. Go.
+    </h2>
+    <p class="section-desc reveal reveal-delay-2" style="margin-left:auto;margin-right:auto">
+      dev-3.0 is a native app for macOS, Linux and Windows. The fastest way in: paste one line
+      into the coding agent you already use &mdash; it does the rest and tells you if something needs you.
+    </p>
+
+    <div class="install-steps reveal reveal-delay-3">
+      <div class="install-step">
+        <div class="install-step-number" style="background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(68, 150, 255, 0.2);">1</div>
+        <div class="install-step-content">
+          <h3>Have your AI ready</h3>
+          <p>Sign in to dev3 Agent, built into the app, or use a coding agent you already have</p>
+        </div>
+      </div>
+      <div class="install-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+      <div class="install-step">
+        <div class="install-step-number" style="background: var(--purple-glow); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.2);">2</div>
+        <div class="install-step-content">
+          <h3>Install dev-3.0</h3>
+          <p>Paste the prompt or download the app</p>
+        </div>
+      </div>
+      <div class="install-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+      <div class="install-step">
+        <div class="install-step-number" style="background: var(--green-glow); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.2);">3</div>
+        <div class="install-step-content">
+          <h3>Give it a first job</h3>
+          <p>Pick any folder and say what you want. No files at hand? dev-3.0 makes three to try it on</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-prompt reveal reveal-delay-3">
+      <span class="install-card-badge">&#129302; Recommended &mdash; let your agent do it</span>
+      <h3>Tell your coding agent to install it</h3>
+      <p>
+        Paste this into Claude Code, Codex, Gemini CLI &mdash; whatever you already run.
+        The agent reads the guide, detects your OS and installs dev-3.0. It tells you if something needs you.
+      </p>
+      <div class="install-code">
+        <code>Install dev-3.0 by following the guide at https://dev3.h0x91b.com/ai-install.txt</code>
+        <button class="copy-btn" data-copy="Install dev-3.0 by following the guide at https://dev3.h0x91b.com/ai-install.txt" aria-label="Copy agent prompt">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
+      <p class="agent-prompt-note">
+        Machine-readable docs: <a href="ai-install.txt">ai-install.txt</a> &middot; <a href="llms.txt">llms.txt</a>
+      </p>
+    </div>
+
+    <div class="install-divider reveal reveal-delay-3">Or install manually</div>
+
+    <div class="install-cards reveal reveal-delay-3">
+      <div class="install-card">
+        <div class="install-card-head">
+          <h3>macOS</h3>
+          <span class="install-card-badge">macOS 13 or newer</span>
+        </div>
+        <div class="install-code">
+          <code>brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install --cask dev3</code>
+          <button class="copy-btn" data-copy="brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install --cask dev3" aria-label="Copy command">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          </button>
+        </div>
+        <p class="install-card-note">
+          Homebrew is for Apple Silicon only. On an Intel Mac, or without Homebrew, get the DMG:
+          <a href="https://github.com/h0x91b/dev-3.0/releases/latest/download/stable-macos-arm64-dev-3.0.dmg">Apple&nbsp;Silicon</a> &middot;
+          <a href="https://github.com/h0x91b/dev-3.0/releases/latest/download/stable-macos-x64-dev-3.0.dmg">Intel</a>
+        </p>
+      </div>
+      <div class="install-card" id="install-linux">
+        <div class="install-card-head">
+          <h3>Linux</h3>
+          <span class="install-card-badge" style="background: var(--green-glow); color: var(--green); border-color: rgba(52, 211, 153, 0.2);">x64 &amp; arm64</span>
+        </div>
+        <div class="install-code">
+          <code>brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install h0x91b/dev3/dev3
+dev3 remote</code>
+          <button class="copy-btn" data-copy="brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install h0x91b/dev3/dev3 && dev3 remote" aria-label="Copy command">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          </button>
+        </div>
+        <p class="install-card-note">
+          Prints a QR + URL &mdash; drive the full UI from any browser, even your phone.
+          For the desktop app, run <code style="font-family:var(--font-mono);font-size:0.95em">dev3 gui</code> instead: it needs Ubuntu 24.04, Debian 13 or another system with glibc 2.38 or newer.
+          No Homebrew? <a href="https://github.com/h0x91b/dev-3.0/blob/main/docs/install.md#pre-built-cli-tarball-no-homebrew" target="_blank" rel="noopener">CLI tarball</a>.
+        </p>
+      </div>
+      <div class="install-card install-card-wide">
+        <div class="install-card-head">
+          <h3>Windows</h3>
+          <span class="install-card-badge" style="background: var(--purple-glow); color: var(--purple); border-color: rgba(168, 85, 247, 0.2);">Brand new</span>
+        </div>
+        <p class="install-card-note" style="margin-bottom:12px">
+          <strong style="color:var(--text-2)">Windows support is brand new and may still be rough.</strong>
+          x64 only. Download
+          <a href="https://github.com/h0x91b/dev-3.0/releases/latest/download/stable-win-x64-dev-3.0.zip">stable-win-x64-dev-3.0.zip</a>
+          (<span data-release-size="stable-win-x64-dev-3.0.zip">229&nbsp;MB</span>), extract it, run <code style="font-family:var(--font-mono);font-size:0.95em">bin\launcher.exe</code>.
+        </p>
+        <p class="install-card-note">
+          It is attached to every release, and unsigned at this time, so the first launch needs
+          two clicks past a SmartScreen warning.
+          Full steps: <a href="https://github.com/h0x91b/dev-3.0/blob/main/docs/install.md#windows--zip-download" target="_blank" rel="noopener">install guide</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-4" style="margin-top: 40px;">
+      <div class="dl-row" data-download>
+        <a href="https://github.com/h0x91b/dev-3.0/releases/latest" class="btn btn-primary" target="_blank" rel="noopener" data-download-main>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download latest release</span>
+        </a>
+      </div>
+      <p class="dl-next" data-download-next hidden></p>
+      <p style="margin-top: 16px; font-size: 13px; color: var(--text-3);">
+        macOS (Apple Silicon &amp; Intel), Linux, and Windows x64 &mdash; the Windows build is brand new, may still be rough, and is unsigned at this time
+        <br><span style="font-size: 11px; color: var(--text-4);">Free &amp; open source (Apache 2.0) &bull; Upgrade on a Mac with Homebrew: <code style="color: var(--text-3); background: rgba(255,255,255,0.04); padding: 1px 5px; border-radius: 3px; font-family: var(--font-mono); font-size: 11px;">brew trust h0x91b/dev3 && brew upgrade --cask dev3</code></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOR DEVELOPERS: everything below assumes code, git or a terminal -->
+<section class="for-devs" id="developers">
+  <div class="container">
+    <h2 class="section-title reveal">For developers</h2>
+    <p class="section-desc reveal reveal-delay-1">Git worktrees, terminals and many agents in one repository.</p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="section-eyebrow reveal">The Problem</div>
+    <h2 class="section-title reveal reveal-delay-1">
+      AI agents are powerful.<br>Managing them is chaos.
+    </h2>
+    <p class="section-desc reveal reveal-delay-2">
+      You're running 5+ agents across different terminals, repos, and branches.
+      Switching context takes forever. You lose track of what&rsquo;s where.
+      The tools we tried had cool ideas, but something was always missing. So we built our own. The hard part was never typing
+      code &mdash; it&rsquo;s keeping your focus across all of it.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon problem-icon-red">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="10" y1="3" x2="10" y2="9"/></svg>
+        </div>
+        <h3>Terminal soup</h3>
+        <p>Dozens of terminal tabs, each running a different agent in a different branch. Finding the right one is a nightmare.</p>
+      </div>
+
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon problem-icon-orange">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v10l4.24 4.24"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <h3>Context switching tax</h3>
+        <p>Every time you switch between agents, you waste minutes remembering where you left off and what each one is doing.</p>
+      </div>
+
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon problem-icon-purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v18"/><path d="M18 3v18"/><path d="M6 8h12"/><path d="M6 16h12"/></svg>
+        </div>
+        <h3>Branch conflicts</h3>
+        <p>Multiple agents editing the same repo. Constant merge conflicts. No isolation between parallel workstreams.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1622,51 +1862,8 @@ footer {
   </div>
 </section>
 
-<!-- PROBLEM -->
-<section class="problem" id="problem">
-  <div class="container">
-    <div class="section-eyebrow reveal">The Problem</div>
-    <h2 class="section-title reveal reveal-delay-1">
-      AI agents are powerful.<br>Managing them is chaos.
-    </h2>
-    <p class="section-desc reveal reveal-delay-2">
-      You're running 5+ agents across different terminals, repos, and branches.
-      Switching context takes forever. You lose track of what&rsquo;s where.
-      We tried every tool in the space &mdash; each had cool ideas, but something
-      was always missing. So we built our own. The hard part was never typing
-      code &mdash; it&rsquo;s keeping your focus across all of it.
-    </p>
-
-    <div class="problem-grid">
-      <div class="problem-card reveal reveal-delay-1">
-        <div class="problem-icon problem-icon-red">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="10" y1="3" x2="10" y2="9"/></svg>
-        </div>
-        <h3>Terminal soup</h3>
-        <p>Dozens of terminal tabs, each running a different agent in a different branch. Finding the right one is a nightmare.</p>
-      </div>
-
-      <div class="problem-card reveal reveal-delay-2">
-        <div class="problem-icon problem-icon-orange">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v10l4.24 4.24"/><circle cx="12" cy="12" r="10"/></svg>
-        </div>
-        <h3>Context switching tax</h3>
-        <p>Every time you switch between agents, you waste minutes remembering where you left off and what each one is doing.</p>
-      </div>
-
-      <div class="problem-card reveal reveal-delay-3">
-        <div class="problem-icon problem-icon-purple">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v18"/><path d="M18 3v18"/><path d="M6 8h12"/><path d="M6 16h12"/></svg>
-        </div>
-        <h3>Branch conflicts</h3>
-        <p>Multiple agents editing the same repo. Constant merge conflicts. No isolation between parallel workstreams.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="features" id="features">
+<!-- FEATURES FOR CODE -->
+<section class="features" id="code">
   <div class="container">
     <div class="section-eyebrow reveal">Features</div>
     <h2 class="section-title reveal reveal-delay-1">
@@ -1676,40 +1873,29 @@ footer {
       The rest, one line each. The <a href="/docs/" style="color:var(--accent);text-underline-offset:3px">docs</a> have the details.
     </p>
 
-    <div class="lines">
-      <div class="reveal">
-        <h3>For any work</h3>
-        <ul>
-          <li><strong>Any folder.</strong> With git or without it. Agents work on your computer, with your files.</li>
-          <li><strong>3D models.</strong> Turn a GLB, FBX, OBJ or STL in the task and pin a comment to the surface. <a href="video/3d-models.mp4">Watch the 3D demo</a></li>
-          <li><strong>Alerts.</strong> A badge on the card when an agent needs you.</li>
-          <li><strong>Spaces.</strong> Group projects by client or product and show one group at a time.</li>
-          <li><strong>Labels and search.</strong> Find any task by its words, label, agent or state.</li>
-          <li><strong>Dark and light themes.</strong> Follow your system or pick one.</li>
-          <li><strong>A window per monitor.</strong> A different project on each screen.</li>
-        </ul>
-      </div>
+    <div class="lines lines-two">
       <div class="reveal">
         <h3>For code</h3>
         <ul>
-          <li><strong>Its own copy for each task.</strong> Agents never step on each other: each works in its own copy. If changes overlap, the agent sorts out the conflict and shows you the result.</li>
+          <li><strong>Its own copy for each task.</strong> In a git repository, tasks do not overwrite each other. If changes overlap, the agent sorts out the conflict and shows you the result.</li>
           <li><strong>Review before you merge.</strong> Read the changes line by line and send your comments to the agent.</li>
           <li><strong>Pull requests.</strong> Paste a link and an agent reviews it without changing the code.</li>
-          <li><strong>AI review.</strong> A second agent checks finished work before it reaches you.</li>
-          <li><strong>Dev server and ports.</strong> One click runs the app of a task, on ports of its own.</li>
+          <li><strong>AI review.</strong> Turn it on, and a second agent checks finished work before it reaches you.</li>
+          <li><strong>Dev server and ports.</strong> Set the command and ports once. Then one click runs the app of a task.</li>
           <li><strong>Setup script.</strong> Installs and starts what each new task needs.</li>
-          <li><strong>Fast copies.</strong> <code>node_modules</code> and other heavy folders take almost no extra disk space.</li>
-          <li><strong>Large repositories.</strong> Each task checks out only the folders it needs.</li>
+          <li><strong>Fast copies.</strong> On a Mac, and on Linux disks with copy-on-write, <code>node_modules</code> takes almost no extra space.</li>
+          <li><strong>Large repositories.</strong> Choose the folders a task checks out.</li>
         </ul>
       </div>
       <div class="reveal">
         <h3>Your setup</h3>
         <ul>
           <li><strong>Live preview.</strong> Point at a card to see its terminal without opening it.</li>
-          <li><strong>Split terminals.</strong> Several agents in one task, with tmux set up for you.</li>
+          <li><strong>Split terminals.</strong> Several agents in one task, with tmux set up for you on macOS and Linux.</li>
           <li><strong>Your own columns.</strong> Name the stages of your work and drag tasks through them.</li>
           <li><strong>Column agents.</strong> Drop a task into a column and its agent starts.</li>
-          <li><strong>Shell prompt.</strong> Twelve styles that show the task, the branch and the last command’s time.</li>
+          <li><strong>Shell prompt.</strong> Twelve styles for zsh.</li>
+          <li><strong>Every control.</strong> New installs start in Simplified Mode. Turn it off in Settings &rarr; Appearance to see the rest.</li>
           <li><strong>Shortcuts.</strong> <code>&#8984;/</code> opens the full list.</li>
         </ul>
       </div>
@@ -1755,30 +1941,6 @@ footer {
   </div>
 </section>
 
-<!-- STAR HISTORY -->
-<section class="star-history">
-  <div class="container">
-    <div class="section-eyebrow reveal" style="justify-content:center">Community</div>
-    <h2 class="section-title reveal reveal-delay-1" style="text-align:center">
-      Developers are noticing
-    </h2>
-    <p class="section-desc reveal reveal-delay-2" style="margin:0 auto;text-align:center">
-      Free, open source, and climbing. Join the developers who already command
-      their agent fleets with dev-3.0 &mdash; and star the repo to keep the curve going.
-    </p>
-    <div class="star-history-frame reveal reveal-delay-3">
-      <a href="https://www.star-history.com/?repos=h0x91b%2Fdev-3.0&type=date&legend=top-left" target="_blank" rel="noopener">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=h0x91b/dev-3.0&type=date&theme=dark&legend=top-left&sealed_token=WnGGefyKijPrjGxSOkU0sy1POJy10qROzjxTQzjREVPRgboUHeKms8QoKfbjBhpAELRp43hLJuFfAmV8FzzqoajmuVhitbt_3JqKSxG1EJz2woJLCMrTPB-I_TYHK3f0Z3gPFlkM_nhrZe6rSBmJKso_yWZNlHbWTmZW097ch2-bCE-H5utUdU0ar_4O">
-          <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=h0x91b/dev-3.0&type=date&legend=top-left&sealed_token=WnGGefyKijPrjGxSOkU0sy1POJy10qROzjxTQzjREVPRgboUHeKms8QoKfbjBhpAELRp43hLJuFfAmV8FzzqoajmuVhitbt_3JqKSxG1EJz2woJLCMrTPB-I_TYHK3f0Z3gPFlkM_nhrZe6rSBmJKso_yWZNlHbWTmZW097ch2-bCE-H5utUdU0ar_4O">
-          <img loading="lazy" width="800" height="533" decoding="async" src="https://api.star-history.com/chart?repos=h0x91b/dev-3.0&type=date&legend=top-left&sealed_token=WnGGefyKijPrjGxSOkU0sy1POJy10qROzjxTQzjREVPRgboUHeKms8QoKfbjBhpAELRp43hLJuFfAmV8FzzqoajmuVhitbt_3JqKSxG1EJz2woJLCMrTPB-I_TYHK3f0Z3gPFlkM_nhrZe6rSBmJKso_yWZNlHbWTmZW097ch2-bCE-H5utUdU0ar_4O" alt="Star History Chart"
-             onerror="this.parentElement.parentElement.innerHTML='<div style=\'padding:48px;color:var(--text-3);font-family:var(--font-mono);font-size:14px\'>Star the repo to see the chart grow!<br><br><a href=&quot;https://github.com/h0x91b/dev-3.0&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;color:var(--accent);text-decoration:none&quot;>github.com/h0x91b/dev-3.0</a></div>'">
-        </picture>
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- WHICH IS FOR YOU -->
 <section class="features" id="compare">
   <div class="container">
@@ -1787,8 +1949,7 @@ footer {
       We didn&rsquo;t build another editor.
     </h2>
     <p class="section-desc reveal reveal-delay-2">
-      Everyone else is building an editor for agents. We&rsquo;re building mission
-      control for <em>you</em>. Pick by your goal, not a feature checklist.
+      This is mission control for <em>you</em>. Pick by your goal, not a feature checklist.
     </p>
     <div class="problem-grid">
       <div class="problem-card reveal reveal-delay-1">
@@ -1802,179 +1963,6 @@ footer {
       <div class="problem-card reveal reveal-delay-3">
         <h3>You&rsquo;re a One Person Studio</h3>
         <p>AI writes the code; your job is running the fleet at full speed without drowning. <strong style="color:var(--text-1)">That&rsquo;s dev-3.0.</strong></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GET STARTED -->
-<section class="terminal-demo" id="get-started">
-  <div class="container" style="text-align:center">
-    <div class="section-eyebrow reveal" style="justify-content:center">Get Started</div>
-    <h2 class="section-title reveal reveal-delay-1">
-      Download. Open. Go.
-    </h2>
-    <p class="section-desc reveal reveal-delay-2" style="margin-left:auto;margin-right:auto">
-      dev-3.0 is a native app for macOS, Linux and Windows. The fastest way in: paste one line
-      into the coding agent you already use &mdash; it installs everything for you.
-    </p>
-
-    <div class="install-steps reveal reveal-delay-3">
-      <div class="install-step">
-        <div class="install-step-number" style="background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(68, 150, 255, 0.2);">1</div>
-        <div class="install-step-content">
-          <h3>Have your AI ready</h3>
-          <p>Sign in to dev3 Agent, built into the app, or use a coding agent you already have</p>
-        </div>
-      </div>
-      <div class="install-arrow">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </div>
-      <div class="install-step">
-        <div class="install-step-number" style="background: var(--purple-glow); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.2);">2</div>
-        <div class="install-step-content">
-          <h3>Install dev-3.0</h3>
-          <p>Paste the prompt or download the app</p>
-        </div>
-      </div>
-      <div class="install-arrow">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </div>
-      <div class="install-step">
-        <div class="install-step-number" style="background: var(--green-glow); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.2);">3</div>
-        <div class="install-step-content">
-          <h3>Give it a first job</h3>
-          <p>Pick any folder and say what you want. No files at hand? dev-3.0 makes three to try it on</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="agent-prompt reveal reveal-delay-3">
-      <span class="install-card-badge">&#129302; Recommended &mdash; zero manual steps</span>
-      <h3>Tell your coding agent to install it</h3>
-      <p>
-        Paste this into Claude Code, Codex, Gemini CLI &mdash; whatever you already run.
-        The agent reads the guide, detects your OS, and does the whole install itself.
-      </p>
-      <div class="install-code">
-        <code>Install dev-3.0 by following the guide at https://dev3.h0x91b.com/ai-install.txt</code>
-        <button class="copy-btn" data-copy="Install dev-3.0 by following the guide at https://dev3.h0x91b.com/ai-install.txt" aria-label="Copy agent prompt">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        </button>
-      </div>
-      <p class="agent-prompt-note">
-        Machine-readable docs: <a href="ai-install.txt">ai-install.txt</a> &middot; <a href="llms.txt">llms.txt</a>
-      </p>
-    </div>
-
-    <div class="install-divider reveal reveal-delay-3">Or install manually</div>
-
-    <div class="install-cards reveal reveal-delay-3">
-      <div class="install-card">
-        <div class="install-card-head">
-          <h3>macOS</h3>
-          <span class="install-card-badge">Homebrew &mdash; recommended</span>
-        </div>
-        <div class="install-code">
-          <code>brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install --cask dev3</code>
-          <button class="copy-btn" data-copy="brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install --cask dev3" aria-label="Copy command">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-          </button>
-        </div>
-        <p class="install-card-note">
-          Apple Silicon &amp; Intel. Prefer a classic install? Grab the DMG:
-          <a href="https://github.com/h0x91b/dev-3.0/releases/latest/download/stable-macos-arm64-dev-3.0.dmg">Apple&nbsp;Silicon</a> &middot;
-          <a href="https://github.com/h0x91b/dev-3.0/releases/latest/download/stable-macos-x64-dev-3.0.dmg">Intel</a>
-        </p>
-      </div>
-      <div class="install-card" id="install-linux">
-        <div class="install-card-head">
-          <h3>Linux</h3>
-          <span class="install-card-badge" style="background: var(--green-glow); color: var(--green); border-color: rgba(52, 211, 153, 0.2);">x64 &amp; arm64</span>
-        </div>
-        <div class="install-code">
-          <code>brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install h0x91b/dev3/dev3
-dev3 remote</code>
-          <button class="copy-btn" data-copy="brew tap h0x91b/dev3 && brew trust h0x91b/dev3 && brew install h0x91b/dev3/dev3 && dev3 remote" aria-label="Copy command">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-          </button>
-        </div>
-        <p class="install-card-note">
-          Prints a QR + URL &mdash; drive the full UI from any browser, even your phone.
-          For the desktop app, run <code style="font-family:var(--font-mono);font-size:0.95em">dev3 gui</code> instead.
-          No Homebrew? <a href="https://github.com/h0x91b/dev-3.0/blob/main/docs/install.md#pre-built-cli-tarball-no-homebrew" target="_blank" rel="noopener">CLI tarball</a>.
-        </p>
-      </div>
-      <div class="install-card install-card-wide">
-        <div class="install-card-head">
-          <h3>Windows</h3>
-          <span class="install-card-badge" style="background: var(--purple-glow); color: var(--purple); border-color: rgba(168, 85, 247, 0.2);">Brand new</span>
-        </div>
-        <p class="install-card-note" style="margin-bottom:12px">
-          <strong style="color:var(--text-2)">Windows support is brand new and may still be rough.</strong>
-          x64 only. Download
-          <a href="https://github.com/h0x91b/dev-3.0/releases/latest/download/stable-win-x64-dev-3.0.zip">stable-win-x64-dev-3.0.zip</a>
-          (<span data-release-size="stable-win-x64-dev-3.0.zip">229&nbsp;MB</span>), extract it, run <code style="font-family:var(--font-mono);font-size:0.95em">bin\launcher.exe</code>.
-        </p>
-        <p class="install-card-note">
-          It is attached to every release, and unsigned at this time, so the first launch needs
-          two clicks past a SmartScreen warning.
-          Full steps: <a href="https://github.com/h0x91b/dev-3.0/blob/main/docs/install.md#windows--zip-download" target="_blank" rel="noopener">install guide</a>.
-        </p>
-      </div>
-    </div>
-
-    <div class="reveal reveal-delay-4" style="margin-top: 40px;">
-      <div class="dl-row" data-download>
-        <a href="https://github.com/h0x91b/dev-3.0/releases/latest" class="btn btn-primary" target="_blank" rel="noopener" data-download-main>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Download latest release</span>
-        </a>
-      </div>
-      <p class="dl-next" data-download-next hidden></p>
-      <p style="margin-top: 16px; font-size: 13px; color: var(--text-3);">
-        macOS (Apple Silicon &amp; Intel), Linux, and Windows x64 &mdash; the Windows build is brand new, may still be rough, and is unsigned at this time
-        <br><span style="font-size: 11px; color: var(--text-4);">Free &amp; open source (Apache 2.0) &bull; Upgrade anytime: <code style="color: var(--text-3); background: rgba(255,255,255,0.04); padding: 1px 5px; border-radius: 3px; font-family: var(--font-mono); font-size: 11px;">brew trust h0x91b/dev3 && brew upgrade --cask dev3</code></span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- REMOTE -->
-<section class="solution" id="remote">
-  <div class="container">
-    <div class="section-eyebrow reveal">Remote</div>
-    <h2 class="section-title reveal reveal-delay-1">
-      Your fleet, from anywhere
-    </h2>
-    <p class="section-desc reveal reveal-delay-2">
-      dev-3.0 doesn&rsquo;t need your laptop open. Run it headless on any Linux box
-      and command your agents from wherever you are.
-    </p>
-
-    <div class="solution-steps">
-      <div class="step reveal">
-        <div class="step-content">
-          <div class="step-number step-number-blue">&#x2192;</div>
-          <h3>One command: <code style="font-family:var(--font-mono);font-size:0.85em">dev3 remote</code></h3>
-          <p>
-            Start it on a cloud VM or home server &mdash; it prints a
-            <strong style="color:var(--text-1)">QR code and URL</strong>. Scan with your phone
-            or open in any browser: the full UI, boards, live terminals, everything.
-            A built-in Cloudflare tunnel means no SSH gymnastics, and agents keep
-            working while you&rsquo;re away. Check on the fleet from the couch,
-            approve a review from the train.
-          </p>
-        </div>
-        <div class="step-visual">
-          <div class="window-chrome">
-            <div class="window-dot window-dot-red"></div>
-            <div class="window-dot window-dot-yellow"></div>
-            <div class="window-dot window-dot-green"></div>
-            <div class="window-title">On your phone</div>
-          </div>
-          <img loading="lazy" width="780" height="1774" decoding="async" src="screenshots/phone-chat.webp" alt="A dev3 task on a phone: the answer and one decision waiting" class="step-screenshot" style="max-width:340px;margin:0 auto;">
-        </div>
       </div>
     </div>
   </div>
@@ -2018,6 +2006,46 @@ dev3 remote</code>
       &hellip;and more &mdash; multiple windows, multiple boards, many projects, many
       agents per task. Arrange it however fits you.
     </p>
+  </div>
+</section>
+
+<!-- REMOTE -->
+<section class="solution" id="remote">
+  <div class="container">
+    <div class="section-eyebrow reveal">Remote</div>
+    <h2 class="section-title reveal reveal-delay-1">
+      Your fleet, from anywhere
+    </h2>
+    <p class="section-desc reveal reveal-delay-2">
+      dev-3.0 doesn&rsquo;t need your laptop open. Run it headless on a Linux server
+      and command your agents from wherever you are.
+    </p>
+
+    <div class="solution-steps">
+      <div class="step reveal">
+        <div class="step-content">
+          <div class="step-number step-number-blue">&#x2192;</div>
+          <h3>One command: <code style="font-family:var(--font-mono);font-size:0.85em">dev3 remote</code></h3>
+          <p>
+            Start it on a cloud VM or home server &mdash; it prints a
+            <strong style="color:var(--text-1)">QR code and URL</strong>. Scan with your phone
+            or open in any browser: the full UI, boards, live terminals, everything.
+            A built-in Cloudflare tunnel means no SSH gymnastics, and agents keep
+            working while you&rsquo;re away. Check on the fleet from the couch,
+            approve a review from the train.
+          </p>
+        </div>
+        <div class="step-visual">
+          <div class="window-chrome">
+            <div class="window-dot window-dot-red"></div>
+            <div class="window-dot window-dot-yellow"></div>
+            <div class="window-dot window-dot-green"></div>
+            <div class="window-title">On your phone</div>
+          </div>
+          <img loading="lazy" width="780" height="1774" decoding="async" src="screenshots/phone-chat.webp" alt="A dev3 task on a phone: Email won October after refunds, with a bar chart of three channels" class="step-screenshot" style="max-width:340px;margin:0 auto;">
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2086,11 +2114,10 @@ dev3 remote</code>
   <div class="container">
     <div class="section-eyebrow reveal">Architecture</div>
     <h2 class="section-title reveal reveal-delay-1">
-      Native performance,<br>modern stack
+      What it is built on
     </h2>
     <p class="section-desc reveal reveal-delay-2">
-      Built on a native webview runtime, GPU-accelerated terminal, and the fastest JS runtime available.
-      Instant startup, minimal memory footprint, and a silky-smooth experience.
+      Four open source projects do the heavy lifting.
     </p>
 
     <div class="arch-grid">
@@ -2099,7 +2126,7 @@ dev3 remote</code>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20"/><circle cx="6" cy="6" r="0.5" fill="var(--accent)"/><circle cx="9" cy="6" r="0.5" fill="var(--accent)"/></svg>
         </div>
         <h3>Electrobun</h3>
-        <p>Native OS webview runtime. Lightweight, fast startup, tiny memory footprint.</p>
+        <p>The app window. It uses the web view of your system.</p>
       </div>
 
       <div class="arch-card reveal reveal-delay-2">
@@ -2107,7 +2134,7 @@ dev3 remote</code>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
         </div>
         <h3>Bun</h3>
-        <p>All-in-one JS runtime. Fast installs, native APIs, built-in bundling. Main process runs in Bun.</p>
+        <p>The JavaScript runtime behind the app.</p>
       </div>
 
       <div class="arch-card reveal reveal-delay-3">
@@ -2115,7 +2142,7 @@ dev3 remote</code>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
         </div>
         <h3>Ghostty</h3>
-        <p>GPU-accelerated terminal rendering engine. Buttery smooth, true-color, fast as native.</p>
+        <p>The terminal core, in true color.</p>
       </div>
 
       <div class="arch-card reveal reveal-delay-4">
@@ -2123,7 +2150,7 @@ dev3 remote</code>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="12" x2="12" y2="21"/></svg>
         </div>
         <h3>tmux</h3>
-        <p>Battle-tested terminal multiplexer. Persistent sessions, split panes, keyboard-driven workflow.</p>
+        <p>Terminal sessions that keep running, and split panes. On macOS and Linux.</p>
       </div>
     </div>
   </div>
@@ -2208,7 +2235,7 @@ dev3 remote</code>
         <!-- TIPS:FULL:START -->
         <div class="tip-row"><b>Terminal preview</b><span>Hover over an active task card to see a live preview of what's happening in the terminal.</span></div>
         <div class="tip-row"><b>Explore multiple solutions at once</b><span>Write one TODO like "build a beautiful page X" and launch it multiple times — each variant gets its own agent, worktree, and terminal. Compare the results and pick the best one.</span></div>
-        <div class="tip-row"><b>Instant worktree dependencies</b><span>dev3 can clone node_modules or .venv into each worktree using APFS copy-on-write, so setup takes seconds instead of minutes.</span></div>
+        <div class="tip-row"><b>Instant worktree dependencies</b><span>On a Mac, and on Linux disks with copy-on-write, dev3 can clone node_modules or .venv into each worktree in seconds instead of minutes.</span></div>
         <div class="tip-row"><b>Manual AI Review</b><span>Drag a task to the AI Review column to trigger an automated code review. The agent reviews your branch and fixes medium/high issues.</span></div>
         <div class="tip-row"><b>Spawn a swarm of bug hunters</b><span>Click Find bugs in the task panel: read-only agents hunt through this branch's changes and leave their findings as task notes.</span></div>
         <div class="tip-row"><b>Select to copy</b><span>Select text in any terminal pane — it's copied automatically, no ⌘C. On touch, enable ⌨ raw mode first.</span></div>
@@ -2232,8 +2259,8 @@ dev3 remote</code>
         <div class="tip-row"><b>Manage tasks from terminal</b><span>Run `dev3` in any worktree to list, create, or update tasks — agents can use it too to manage their own work.</span></div>
         <div class="tip-row"><b>Branch diffs are kept aside</b><span>dev3 saves each task's committed diff next to its worktree, so that work survives even if the worktree folder is wiped.</span></div>
         <div class="tip-row"><b>Reopen picks up where you left off</b><span>Reopening a completed or cancelled task resumes the previous AI conversation instead of starting fresh.</span></div>
-        <div class="tip-row"><b>Run multiple agents on one task</b><span>Need more hands? Spawn another agent in the same worktree — it opens a new tmux pane with a fresh agent session, no extra setup needed.</span></div>
-        <div class="tip-row"><b>Hide the noise, keep the session</b><span>Fullscreen hides dev3 chrome; your tmux windows, splits, and zoom state stay exactly as they are.</span></div>
+        <div class="tip-row"><b>Run multiple agents on one task</b><span>Need more hands? Spawn another agent in the same worktree — it opens a new pane with a fresh agent session, no extra setup needed.</span></div>
+        <div class="tip-row"><b>Hide the noise, keep the session</b><span>Fullscreen hides dev3 chrome; your terminal windows, splits, and zoom stay exactly as they are.</span></div>
         <div class="tip-row"><b>Share project config via git</b><span>Use "Save to Repo" in Project Settings to store scripts and paths in .dev3/config.json — teammates get the setup automatically.</span></div>
         <div class="tip-row"><b>Column agents</b><span>Any custom column can auto-spawn an agent when a task enters it. Configure agent and prompt in Project Settings.</span></div>
         <div class="tip-row"><b>Auto-allocate ports</b><span>Set Port Allocation in Project Settings so parallel tasks never clash on ports; scripts read $DEV3_PORT0, $DEV3_PORT1…</span></div>
@@ -2270,15 +2297,15 @@ dev3 remote</code>
         <div class="tip-row"><b>Task overview on hover</b><span>Hover any active task to see its overview above the terminal. Click the pencil to edit a one-paragraph summary inline — perfect for re-entering focus after a break.</span></div>
         <div class="tip-row"><b>Search tasks everywhere</b><span>Press Ctrl/Cmd+F to search on the board and sidebar by name, #ID, PR number, or description.</span></div>
         <div class="tip-row"><b>PR number on every card</b><span>Task cards show a clickable PR badge when a pull request is linked — click it to jump to GitHub.</span></div>
-        <div class="tip-row"><b>Bring tests back into the diff</b><span>Test files are left out of the +/− totals by default — click the flask inside the diff badge (or "Include tests" in the diff toolbar) to count them again.</span></div>
+        <div class="tip-row"><b>Bring tests back into the diff</b><span>Test files are left out of the +/− totals by default — click the flask inside the diff badge (or the flask in the diff toolbar) to count them again.</span></div>
         <div class="tip-row"><b>Inspect unpushed commits</b><span>Open the diff and pick "Unpushed" in its toolbar to review commits that are still only on your machine.</span></div>
         <div class="tip-row"><b>Clone repos directly</b><span>Click "Add Project", choose "Clone from URL", and paste a git URL — the app clones and adds it for you.</span></div>
         <div class="tip-row"><b>Hand a file to the agent</b><span>Right-click a file in the explorer and pick "Insert path in terminal" to type its path for the agent.</span></div>
-        <div class="tip-row"><b>Split terminal with one click</b><span>The horizontal split, vertical split, and zoom buttons in the task panel send tmux commands directly to your active session.</span></div>
+        <div class="tip-row"><b>Split terminal with one click</b><span>The horizontal split, vertical split, and zoom buttons in the task panel act on your active session right away.</span></div>
         <div class="tip-row"><b>Branch sync at a glance</b><span>The task info panel shows how many commits your branch is ahead or behind the base branch, so you know when it's time to rebase.</span></div>
         <div class="tip-row"><b>Safe task completion checks</b><span>Before destroying a worktree, dev3 warns you about uncommitted changes, unpushed commits, and unmerged branches.</span></div>
-        <div class="tip-row"><b>See every shortcut</b><span>Press ⌘/ (or Ctrl+/) — or open Help → Keyboard Shortcuts — to view all app and terminal shortcuts in one panel.</span></div>
-        <div class="tip-row"><b>Track your tmux sessions</b><span>The header badge shows active dev3 tmux sessions — click it to attach, copy commands, or force-kill stale sessions.</span></div>
+        <div class="tip-row"><b>See every shortcut</b><span>Press ⌘/ (or Ctrl+/) to view all app and terminal shortcuts in one panel.</span></div>
+        <div class="tip-row"><b>Track your tmux sessions</b><span>On macOS and Linux, the header's ⋯ menu lists active dev3 tmux sessions: attach, copy commands, or force-kill stale ones.</span></div>
         <div class="tip-row"><b>Run dev servers</b><span>Use `dev3 dev-server start` in a worktree to launch its dev server, then stop or restart it from the terminal.</span></div>
         <div class="tip-row"><b>Tasks inherit your current branch</b><span>New tasks start from the project's checked-out branch, so small tasks stack onto a big feature — clear the field to use the base branch.</span></div>
         <div class="tip-row"><b>Review fork PRs</b><span>Type user:branch in the branch field (e.g. yanive:feat/new-tab) and click Fetch to pull a branch from a GitHub fork.</span></div>
@@ -2287,10 +2314,10 @@ dev3 remote</code>
         <div class="tip-row"><b>Filter worktree files</b><span>In Project Settings, toggle off "Include All Files" to check out only the directories you need — great for large monorepos.</span></div>
         <div class="tip-row"><b>Customize AI Review</b><span>Change the review prompt or toggle automatic AI Review in Project Settings. Works per-project.</span></div>
         <div class="tip-row"><b>Per-task settings</b><span>Each worktree can have its own .dev3/config.json. Click the gear icon in the task panel to edit it.</span></div>
-        <div class="tip-row"><b>Repo: shell and files</b><span>Repo in the header (or ⌘`) opens a shell at the repo root with its file tree beside it; ⇧⌘E on a board jumps straight there. ⌘⇧` starts a scratch task on Operations.</span></div>
+        <div class="tip-row"><b>Repo: shell and files</b><span>Repo in the header (or ⌘`) opens a shell at the repo root with its file tree beside it; ⇧⌘E (Ctrl+Shift+B on Linux and Windows) on a board jumps straight there. ⌘⇧` starts a scratch task on Operations.</span></div>
         <div class="tip-row"><b>Resource usage per task</b><span>Each active task shows CPU and memory — hover the badge on the card for details.</span></div>
         <div class="tip-row"><b>Watch tasks</b><span>Click the bell on a task card to get notified when its status changes.</span></div>
-        <div class="tip-row"><b>Keep the machine awake</b><span>No Sleep in the header's ⋯ menu keeps the computer awake while dev-3.0 is open. It's on by default and forced on during remote access.</span></div>
+        <div class="tip-row"><b>Keep the machine awake</b><span>On macOS and Linux, No Sleep in the header's ⋯ menu keeps the computer awake while dev-3.0 is open. It's on by default and forced on during remote access.</span></div>
         <div class="tip-row"><b>Pull main without the terminal</b><span>When origin has new commits on main or master, a Pull button appears in the header — click it to update without a terminal.</span></div>
         <div class="tip-row"><b>Start a project from scratch</b><span>Add Project → New lets you pick an empty folder; dev-3.0 runs git init, writes .dev3/README.md, and makes the first commit for you.</span></div>
         <div class="tip-row"><b>Add multiple repos at once</b><span>In Add Project → Local Folder, Cmd-click or Shift-click to pick multiple repos and add them all in one step.</span></div>
@@ -2308,7 +2335,7 @@ dev3 remote</code>
         <div class="tip-row"><b>Cycle task variants</b><span>Press Shift+Cmd+[ or ] (Ctrl on Linux) to move between live variants without leaving the terminal.</span></div>
         <div class="tip-row"><b>Git from your phone</b><span>In the mobile task view, tap the ⋮ menu — rebase, push, create a PR, or open the diff from the Git section.</span></div>
         <div class="tip-row"><b>Search the terminal</b><span>Press ⌘F (Ctrl+Shift+F on Linux and Windows) in a terminal to search its scrollback — matches highlight right in the pane.</span></div>
-        <div class="tip-row"><b>Record without leaking identity</b><span>Streamer mode blurs emails, account names, paths and tunnel URLs on screen — turn it on below or from the ⇧⌘P palette.</span></div>
+        <div class="tip-row"><b>Record without leaking identity</b><span>Streamer mode blurs emails, account names, paths and tunnel URLs on screen — turn it on in Settings or from the ⇧⌘P palette.</span></div>
         <div class="tip-row"><b>Share a report as a link</b><span>Ask the agent to share an artifact — it publishes the report as a secret gist and hands back a preview URL you can open on your phone.</span></div>
         <div class="tip-row"><b>Jump by space, not project</b><span>⇧⌘K matches space names too — type a space to list its projects, and filter tasks anywhere with `space:"Client X"`.</span></div>
         <div class="tip-row"><b>Remote boxes self-update</b><span>A `dev3 remote` server installs updates itself once the box goes quiet, keeping its public link — or run `dev3 update` yourself.</span></div>
@@ -2337,7 +2364,7 @@ dev3 remote</code>
     </h2>
     <p class="section-desc reveal reveal-delay-2">
       Every shortcut lives in one place. Inside the app, press <kbd style="font-family:inherit;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:5px;padding:1px 6px">⌘/</kbd>
-      (<kbd style="font-family:inherit;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:5px;padding:1px 6px">Ctrl+/</kbd> on Linux and Windows) — or open <strong>Help&nbsp;→&nbsp;Keyboard&nbsp;Shortcuts</strong> — to see them all (App + Terminal tabs).
+      (<kbd style="font-family:inherit;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:5px;padding:1px 6px">Ctrl+/</kbd> on Linux and Windows) to see them all (App + Terminal tabs).
     </p>
 
     <div class="reveal reveal-delay-2" style="max-width:760px;margin:32px auto 0;overflow-x:auto">
@@ -2362,13 +2389,36 @@ dev3 remote</code>
           <tr><td style="padding:7px 12px">Settings</td><td style="padding:7px 12px"><code>⌘,</code></td><td style="padding:7px 12px"><code>Ctrl+,</code></td></tr>
           <tr><td style="padding:7px 12px">Zoom in / out / reset</td><td style="padding:7px 12px"><code>⌘= / ⌘- / ⇧⌘0</code></td><td style="padding:7px 12px"><code>Ctrl+= / Ctrl+Alt+- / Ctrl+Shift+0</code></td></tr>
           <tr><td style="padding:7px 12px">Toggle project terminal / open Quick Shell</td><td style="padding:7px 12px"><code>⌘` / ⇧⌘`</code></td><td style="padding:7px 12px"><code>Ctrl+` / Ctrl+Shift+`</code></td></tr>
-          <tr><td style="padding:7px 12px">Hard refresh</td><td style="padding:7px 12px"><code>⌘R</code></td><td style="padding:7px 12px"><code>Ctrl+R</code></td></tr>
           <tr><td style="padding:7px 12px">Close dialog / step back (not inside a task)</td><td style="padding:7px 12px"><code>Esc</code></td><td style="padding:7px 12px"><code>Esc</code></td></tr>
         </tbody>
       </table>
       <p style="margin-top:14px;color:var(--text-dim,#9aa);font-size:0.85rem">
-        Terminal multiplexing uses tmux's <code>⌃B</code> prefix bindings — shown on the Terminal tab of the same panel.
+        On macOS and Linux, tmux's <code>⌃B</code> shortcuts are on the Terminal tab of the same panel. On Linux and Windows, plain Ctrl shortcuts go to the shell while a terminal has focus.
       </p>
+    </div>
+  </div>
+</section>
+
+<!-- STAR HISTORY -->
+<section class="star-history">
+  <div class="container">
+    <div class="section-eyebrow reveal" style="justify-content:center">Community</div>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align:center">
+      Developers are noticing
+    </h2>
+    <p class="section-desc reveal reveal-delay-2" style="margin:0 auto;text-align:center">
+      Free, open source, and climbing. Join the developers who already command
+      their agent fleets with dev-3.0 &mdash; and star the repo to keep the curve going.
+    </p>
+    <div class="star-history-frame reveal reveal-delay-3">
+      <a href="https://www.star-history.com/?repos=h0x91b%2Fdev-3.0&type=date&legend=top-left" target="_blank" rel="noopener">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=h0x91b/dev-3.0&type=date&theme=dark&legend=top-left&sealed_token=WnGGefyKijPrjGxSOkU0sy1POJy10qROzjxTQzjREVPRgboUHeKms8QoKfbjBhpAELRp43hLJuFfAmV8FzzqoajmuVhitbt_3JqKSxG1EJz2woJLCMrTPB-I_TYHK3f0Z3gPFlkM_nhrZe6rSBmJKso_yWZNlHbWTmZW097ch2-bCE-H5utUdU0ar_4O">
+          <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=h0x91b/dev-3.0&type=date&legend=top-left&sealed_token=WnGGefyKijPrjGxSOkU0sy1POJy10qROzjxTQzjREVPRgboUHeKms8QoKfbjBhpAELRp43hLJuFfAmV8FzzqoajmuVhitbt_3JqKSxG1EJz2woJLCMrTPB-I_TYHK3f0Z3gPFlkM_nhrZe6rSBmJKso_yWZNlHbWTmZW097ch2-bCE-H5utUdU0ar_4O">
+          <img loading="lazy" width="800" height="533" decoding="async" src="https://api.star-history.com/chart?repos=h0x91b/dev-3.0&type=date&legend=top-left&sealed_token=WnGGefyKijPrjGxSOkU0sy1POJy10qROzjxTQzjREVPRgboUHeKms8QoKfbjBhpAELRp43hLJuFfAmV8FzzqoajmuVhitbt_3JqKSxG1EJz2woJLCMrTPB-I_TYHK3f0Z3gPFlkM_nhrZe6rSBmJKso_yWZNlHbWTmZW097ch2-bCE-H5utUdU0ar_4O" alt="Star History Chart"
+             onerror="this.parentElement.parentElement.innerHTML='<div style=\'padding:48px;color:var(--text-3);font-family:var(--font-mono);font-size:14px\'>Star the repo to see the chart grow!<br><br><a href=&quot;https://github.com/h0x91b/dev-3.0&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;color:var(--accent);text-decoration:none&quot;>github.com/h0x91b/dev-3.0</a></div>'">
+        </picture>
+      </a>
     </div>
   </div>
 </section>
