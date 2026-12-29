@@ -53,7 +53,7 @@ Six steps. You write the first one and approve the last; the middle four happen 
 
 ### 1. Write a task, pick who does it
 
-You describe the work and choose the agent: dev3 Agent, the chat built into the app, or Claude
+You describe the work and choose the agent: Bobr, dev3's built-in agent, or Claude
 Code, Codex, Gemini, Cursor Agent, opencode in a terminal, or several at once, each in its own pane of the same task.
 
 <p align="center">
@@ -293,7 +293,7 @@ different bet. Pick by your goal, not a feature checklist:
 ## Quick start
 
 **First, your AI.** dev-3.0 is free, but AI is not included: it runs on your own account with an AI provider.
-Sign in to dev3 Agent, the chat built into the app, or have a coding agent installed and signed in, such as
+Sign in to Bobr, dev3's built-in agent, or have a coding agent installed and signed in, such as
 Claude Code, Codex or GitHub Copilot CLI. Without either, dev-3.0 has nothing to run. [No AI plan yet?](https://dev3.h0x91b.com/pricing/#no-ai-plan)
 
 📖 **Tutorial — [Your first task, screen by screen](https://dev3.h0x91b.com/first-task.html).** The
@@ -347,7 +347,7 @@ want done. No files at hand? It makes three sample ones. That is the whole onboa
 
 | | Runs today |
 |---|---|
-| **Agents** | dev3 Agent (built in) · Claude Code · Codex · GitHub Copilot CLI · Antigravity CLI · Gemini CLI · Cursor Agent · opencode · Pi · Oh My Pi · any CLI tool you configure |
+| **Agents** | Bobr (dev3's built-in agent) · Claude Code · Codex · GitHub Copilot CLI · Antigravity CLI · Gemini CLI · Cursor Agent · opencode · Pi · Oh My Pi · any CLI tool you configure |
 | **Desktop** | macOS — Apple Silicon and Intel. Linux x64 and arm64, through `dev3 gui`. Windows x64 — brand new and may still be rough; attached to every release, unsigned at this time |
 | **Headless** | Linux and macOS, x64 and arm64 (`dev3` CLI + browser UI) |
 

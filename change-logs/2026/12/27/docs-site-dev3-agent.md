@@ -1,1 +1,1 @@
-The website and README introduce dev3 Agent, the chat built into the app, and folders without git, with new pictures and the 3D models demo.
+The website and README introduce Bobr, dev3's built-in agent, and folders without git, with new pictures and the 3D models demo.
