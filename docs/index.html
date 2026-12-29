@@ -600,6 +600,7 @@ nav.scrolled {
 .clips .clip-view { border-radius: 16px; }
 .clip h3 { margin: 18px 0 4px; color: var(--text-1); font-size: 21px; line-height: 1.3; text-wrap: balance; }
 .clip p { color: var(--text-2); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.clip-big { grid-column: 1 / -1; }
 @media (max-width: 700px) { .clips { grid-template-columns: 1fr; gap: 40px; } }
 
 /* ======= FEATURES AS LINES ======= */
@@ -1567,6 +1568,13 @@ footer {
   <div class="container">
     <div class="gallery-head"><h2 class="section-title" style="font-size:clamp(30px,3.6vw,44px)">You may be wondering</h2></div>
     <ol class="clips">
+      <li class="clip clip-big">
+        <div class="clip-view" data-clip="several">
+          <picture><img loading="lazy" decoding="async" src="clips/several.webp" width="1920" height="1200" alt="The dev-3.0 board of a pottery shop launch: a coordinator and two agents are working, two more agents have finished and wait for review"></picture>
+        </div>
+        <h3>Can it do several things at once?</h3>
+        <p>Yes. One agent shares out the work, the others do it at the same time.</p>
+      </li>
       <li class="clip">
         <div class="clip-view" data-clip="part">
           <picture><img loading="lazy" decoding="async" src="clips/part.webp" width="1600" height="1000" alt="A motorcycle brake disc in 3D in the dev-3.0 viewer; its center is now bright orange, as a comment on the model asked"></picture>
